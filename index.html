@@ -291,31 +291,57 @@
             <button id="transferWalletBtn" class="flex-1 bg-gray-200 text-gray-700 py-2 rounded-full text-sm hover:bg-gray-300 transition">Wallet</button>
           </div>
           <div id="transferForm">
-            <select id="txBankSelect" class="mb-2 bank-list-select">
-              <option value="">Select Bank</option>
-              <option value="Chase Bank">Chase Bank</option>
-              <option value="Bank of America">Bank of America</option>
-              <option value="Wells Fargo">Wells Fargo</option>
-              <option value="Citibank">Citibank</option>
-              <option value="U.S. Bank">U.S. Bank</option>
-              <option value="PNC Bank">PNC Bank</option>
-              <option value="Truist Bank">Truist Bank</option>
-              <option value="TD Bank">TD Bank</option>
-              <option value="Capital One">Capital One</option>
-              <option value="Goldman Sachs">Goldman Sachs</option>
-              <option value="Morgan Stanley">Morgan Stanley</option>
-              <option value="Ally Bank">Ally Bank</option>
-              <option value="Discover Bank">Discover Bank</option>
-              <option value="Synchrony Bank">Synchrony Bank</option>
-              <option value="Barclays US">Barclays US</option>
-              <option value="HSBC US">HSBC US</option>
-              <option value="KeyBank">KeyBank</option>
-              <option value="Fifth Third Bank">Fifth Third Bank</option>
-              <option value="M&T Bank">M&T Bank</option>
-              <option value="Huntington Bank">Huntington Bank</option>
-            </select>
-            <input type="text" id="txRouting" placeholder="Routing Number" class="mb-2" />
-            <input type="text" id="txAccountNum" placeholder="Account Number" class="mb-2" />
+            <!-- BANK FIELDS (default) -->
+            <div id="bankFields">
+              <select id="txBankSelect" class="mb-2 bank-list-select">
+                <option value="">Select Bank</option>
+                <option value="Chase Bank">Chase Bank</option>
+                <option value="Bank of America">Bank of America</option>
+                <option value="Wells Fargo">Wells Fargo</option>
+                <option value="Citibank">Citibank</option>
+                <option value="U.S. Bank">U.S. Bank</option>
+                <option value="PNC Bank">PNC Bank</option>
+                <option value="Truist Bank">Truist Bank</option>
+                <option value="TD Bank">TD Bank</option>
+                <option value="Capital One">Capital One</option>
+                <option value="Goldman Sachs">Goldman Sachs</option>
+                <option value="Morgan Stanley">Morgan Stanley</option>
+                <option value="Ally Bank">Ally Bank</option>
+                <option value="Discover Bank">Discover Bank</option>
+                <option value="Synchrony Bank">Synchrony Bank</option>
+                <option value="Barclays US">Barclays US</option>
+                <option value="HSBC US">HSBC US</option>
+                <option value="KeyBank">KeyBank</option>
+                <option value="Fifth Third Bank">Fifth Third Bank</option>
+                <option value="M&T Bank">M&T Bank</option>
+                <option value="Huntington Bank">Huntington Bank</option>
+              </select>
+              <input type="text" id="txRouting" placeholder="Routing Number" class="mb-2" />
+              <input type="text" id="txAccountNum" placeholder="Account Number" class="mb-2" />
+            </div>
+
+            <!-- WALLET FIELDS (hidden by default) -->
+            <div id="walletFields" class="hidden">
+              <select id="txWalletSelect" class="mb-2 bank-list-select">
+                <option value="">Select Wallet</option>
+                <option value="Cash App">Cash App</option>
+                <option value="PayPal">PayPal</option>
+                <option value="Venmo">Venmo</option>
+                <option value="Zelle">Zelle</option>
+                <option value="Apple Pay">Apple Pay</option>
+                <option value="Google Pay">Google Pay</option>
+                <option value="Chime">Chime</option>
+                <option value="Revolut">Revolut</option>
+                <option value="Wise">Wise</option>
+                <option value="Skrill">Skrill</option>
+                <option value="Neteller">Neteller</option>
+                <option value="Payoneer">Payoneer</option>
+                <option value="Stripe">Stripe</option>
+              </select>
+              <input type="text" id="txWalletTag" placeholder="Wallet ID / $Tag / Email" class="mb-2" />
+            </div>
+
+            <!-- Amount is common -->
             <input type="number" id="txAmount" placeholder="Amount (USD)" class="mb-2" />
             <button id="confirmTransferBtn" class="w-full bg-primary text-white py-3 rounded-full font-semibold hover:bg-primary-dark transition"><i class="fas fa-check mr-2"></i>Confirm</button>
           </div>
@@ -393,7 +419,6 @@
   })();
 
   // ===== USER DATA =====
-  // Balance is fixed at $934,895.09, independent of transaction sum
   let registeredUsers = [{
     fullName: "Lisa Hansbrough", 
     email: "lihans49*@gmail.com", 
@@ -509,11 +534,42 @@
     if (section === 'dashboard') renderDashboard();
     if (section === 'accounts') renderFullAccounts();
     if (section === 'transactions') renderFullTransactions();
+    if (section === 'transfers') resetTransferForm();
     
     const panel = document.getElementById('mobileSidebarPanel'); 
     const overlay = document.getElementById('mobileSidebar');
     panel.classList.remove('translate-x-0'); 
     overlay.classList.add('hidden');
+  }
+
+  // ===== RESET TRANSFER FORM =====
+  function resetTransferForm() {
+    // Switch back to Bank tab
+    const bankBtn = document.getElementById('transferBankBtn');
+    const walletBtn = document.getElementById('transferWalletBtn');
+    if (bankBtn) { bankBtn.className = 'flex-1 bg-primary text-white py-2 rounded-full text-sm hover:bg-primary-dark transition'; }
+    if (walletBtn) { walletBtn.className = 'flex-1 bg-gray-200 text-gray-700 py-2 rounded-full text-sm hover:bg-gray-300 transition'; }
+    const bankFields = document.getElementById('bankFields');
+    const walletFields = document.getElementById('walletFields');
+    if (bankFields) bankFields.classList.remove('hidden');
+    if (walletFields) walletFields.classList.add('hidden');
+    // Clear fields
+    const txBankSelect = document.getElementById('txBankSelect');
+    const txRouting = document.getElementById('txRouting');
+    const txAccountNum = document.getElementById('txAccountNum');
+    const txWalletSelect = document.getElementById('txWalletSelect');
+    const txWalletTag = document.getElementById('txWalletTag');
+    const txAmount = document.getElementById('txAmount');
+    if (txBankSelect) txBankSelect.value = '';
+    if (txRouting) txRouting.value = '';
+    if (txAccountNum) txAccountNum.value = '';
+    if (txWalletSelect) txWalletSelect.value = '';
+    if (txWalletTag) txWalletTag.value = '';
+    if (txAmount) txAmount.value = '';
+    // Hide pin overlay
+    const pinOverlay = document.getElementById('pinOverlay');
+    if (pinOverlay) pinOverlay.classList.add('hidden');
+    resetPinUI();
   }
 
   // ===== RENDER FUNCTIONS =====
@@ -523,7 +579,6 @@
     document.getElementById('dashboardGreetingName').textContent = u.fullName;
     document.getElementById('dashboardUserName').textContent = u.fullName.split(' ')[0];
     document.getElementById('cardHolderName').textContent = u.fullName;
-    // FIXED: Use u.balance instead of summing transactions
     document.getElementById('dashTotalBalance').textContent = '$' + u.balance.toFixed(2);
     
     const container = document.getElementById('accountsList');
@@ -620,12 +675,32 @@
       return; 
     }
 
-    // Direct login without OTP
     currentUser = user;
     isLoggedIn = true;
     showDashboard();
     renderDashboard();
     showToast('Login successful! Welcome back.');
+  });
+
+  // ===== TRANSFER TABS (BANK / WALLET) =====
+  document.getElementById('transferBankBtn')?.addEventListener('click', function() {
+    this.className = 'flex-1 bg-primary text-white py-2 rounded-full text-sm hover:bg-primary-dark transition';
+    const walletBtn = document.getElementById('transferWalletBtn');
+    walletBtn.className = 'flex-1 bg-gray-200 text-gray-700 py-2 rounded-full text-sm hover:bg-gray-300 transition';
+    document.getElementById('bankFields').classList.remove('hidden');
+    document.getElementById('walletFields').classList.add('hidden');
+    document.getElementById('pinOverlay').classList.add('hidden');
+    resetPinUI();
+  });
+
+  document.getElementById('transferWalletBtn')?.addEventListener('click', function() {
+    this.className = 'flex-1 bg-primary text-white py-2 rounded-full text-sm hover:bg-primary-dark transition';
+    const bankBtn = document.getElementById('transferBankBtn');
+    bankBtn.className = 'flex-1 bg-gray-200 text-gray-700 py-2 rounded-full text-sm hover:bg-gray-300 transition';
+    document.getElementById('walletFields').classList.remove('hidden');
+    document.getElementById('bankFields').classList.add('hidden');
+    document.getElementById('pinOverlay').classList.add('hidden');
+    resetPinUI();
   });
 
   // ===== TRANSFER FLOW: PIN FIRST, THEN AUTHORIZATION FORM =====
@@ -638,20 +713,31 @@
     document.querySelectorAll('.pin-dot').forEach(d => { d.textContent = ''; d.classList.remove('filled'); });
   }
 
-  // Step 1: Confirm transfer button -> show PIN pad
+  // Step 1: Confirm transfer button -> validate -> show PIN pad
   document.getElementById('confirmTransferBtn')?.addEventListener('click', function() {
-    const bank = document.getElementById('txBankSelect').value;
-    const routing = document.getElementById('txRouting').value.trim();
-    const account = document.getElementById('txAccountNum').value.trim();
-    const amount = parseFloat(document.getElementById('txAmount').value);
-    
-    if (!bank || !routing || !account || !amount || amount <= 0) { 
-      showToast('Please fill all fields and select bank', 'error'); 
-      return; 
-    }
+    const isBank = !document.getElementById('bankFields').classList.contains('hidden');
 
-    // Store transfer data
-    pendingTransferData = { bank, routing, account, amount };
+    let bank = '', routing = '', account = '', wallet = '', walletTag = '';
+    const amount = parseFloat(document.getElementById('txAmount').value);
+
+    if (isBank) {
+      bank = document.getElementById('txBankSelect').value;
+      routing = document.getElementById('txRouting').value.trim();
+      account = document.getElementById('txAccountNum').value.trim();
+      if (!bank || !routing || !account || !amount || amount <= 0) {
+        showToast('Please fill all bank fields and amount', 'error');
+        return;
+      }
+      pendingTransferData = { type: 'bank', bank, routing, account, amount };
+    } else {
+      wallet = document.getElementById('txWalletSelect').value;
+      walletTag = document.getElementById('txWalletTag').value.trim();
+      if (!wallet || !walletTag || !amount || amount <= 0) {
+        showToast('Please select a wallet, enter wallet tag, and amount', 'error');
+        return;
+      }
+      pendingTransferData = { type: 'wallet', wallet, walletTag, amount };
+    }
 
     // Show PIN pad
     document.getElementById('pinOverlay').classList.remove('hidden');
@@ -670,7 +756,6 @@
       if (pinDigits.length === 4) {
         const entered = pinDigits.join('');
         if (entered === TRANSFER_PIN) {
-          // PIN correct -> hide PIN pad, show authorization form
           document.getElementById('pinOverlay').classList.add('hidden');
           resetPinUI();
           showAuthorizationModal();
@@ -732,7 +817,6 @@
     `;
     showModal(modalHtml);
 
-    // Attach event listener to the submit button inside the modal
     document.getElementById('submitAuthorizationBtn').addEventListener('click', function() {
       const fullName = document.getElementById('authFullName').value.trim();
       const email = document.getElementById('authEmail').value.trim();
@@ -741,13 +825,11 @@
       const senderAccount = document.getElementById('authSenderAccount').value.trim();
       const senderBank = document.getElementById('authSenderBank').value.trim();
 
-      // Basic validation
       if (!fullName || !email || !phone || !dob || !senderAccount || !senderBank) {
         showToast('Please fill all authorization fields', 'error');
         return;
       }
 
-      // Hide the authorization modal and show the fee modal
       hideModal();
       showFeeModal(fullName, email, phone, dob, senderAccount, senderBank);
     });
@@ -880,6 +962,7 @@
     console.log('💰 Preloaded user: Lisa Hansbrough (lihans49*@gmail.com)');
     console.log('💵 Balance: $934,895.09');
     console.log('🔐 Password: hdtfnko-7364999');
+    console.log('💳 Wallet transfer now available with selectable wallets');
   });
 
   // ===== GLOBAL EXPORTS =====
