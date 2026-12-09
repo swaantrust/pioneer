@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>404 - Page Not Found</title>
+  <style>
+    /* ---------- RESET & BASE ---------- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: #000;
+      color: #fff;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden; /* Prevents scrollbars if astronaut floats off-screen */
+      position: relative;
+    }
+
+    /* ---------- EARTH HORIZON (Bottom) ---------- */
+    .earth-horizon {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 35vh; /* Adjust height based on preference */
+      background: linear-gradient(
+        to bottom,
+        #000 0%,
+        #000 10%,
+        #0b3b5c 12%,   /* Atmosphere glow */
+        #1b6b93 15%,
+        #318fb5 20%,
+        #5fb3d4 30%,
+        #9ed7e8 45%,
+        #ffffff 70%,   /* Clouds */
+        #c2dbe8 100%
+      );
+      /* Curve effect using border-radius */
+      border-top-left-radius: 50% 20vh;
+      border-top-right-radius: 50% 20vh;
+      box-shadow: 0 -10px 40px rgba(100, 200, 255, 0.2);
+      z-index: 1;
+    }
+
+    /* Subtle atmospheric blur over the Earth */
+    .earth-horizon::before {
+      content: '';
+      position: absolute;
+      top: -15px;
+      left: 0;
+      width: 100%;
+      height: 25px;
+      background: linear-gradient(to bottom, transparent, rgba(80, 180, 255, 0.4));
+      filter: blur(8px);
+      border-radius: 50%;
+    }
+
+    /* ---------- FLOATING ASTRONAUT ---------- */
+    .astronaut-wrapper {
+      position: absolute;
+      top: 30%;
+      left: 25%;
+      z-index: 2;
+      animation: float 6s ease-in-out infinite;
+      /* Optional: tilt to match the reference */
+      transform: rotate(-15deg);
+    }
+
+    .astronaut-wrapper svg {
+      width: 120px;
+      height: 120px;
+      filter: drop-shadow(0 0 15px rgba(255, 255, 255, 0.2));
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0) rotate(-15deg); }
+      50% { transform: translateY(-20px) rotate(-10deg); }
+    }
+
+    /* ---------- MAIN CONTENT AREA (Text) ---------- */
+    .content {
+      position: relative;
+      z-index: 10;
+      text-align: center;
+      padding: 2rem;
+      margin-left: 20%; /* Offset to the right to make room for astronaut */
+      margin-bottom: 10vh; /* Push up slightly from the earth */
+    }
+
+    .oops {
+      font-size: 2.5rem;
+      font-weight: 400;
+      margin-bottom: 0.5rem;
+      letter-spacing: 1px;
+    }
+
+    .error-code {
+      font-size: clamp(8rem, 15vw, 12rem);
+      font-weight: 700;
+      line-height: 0.9;
+      letter-spacing: -2px;
+      margin-bottom: 1rem;
+    }
+
+    .message {
+      font-size: 1.1rem;
+      line-height: 1.6;
+      max-width: 450px;
+      margin: 0 auto 2.5rem auto;
+      color: #e0e0e0;
+    }
+
+    /* ---------- BUTTON ---------- */
+    .btn-home {
+      display: inline-block;
+      padding: 0.8rem 2.2rem;
+      font-size: 1rem;
+      color: #fff;
+      text-decoration: none;
+      border: 1.5px solid #fff;
+      border-radius: 50px; /* Pill shape */
+      background: transparent;
+      transition: all 0.3s ease;
+      font-weight: 500;
+      letter-spacing: 0.5px;
+    }
+
+    .btn-home:hover {
+      background: #fff;
+      color: #000;
+      box-shadow: 0 0 20px rgba(255, 255, 255, 0.4);
+    }
+
+    /* ---------- RESPONSIVE DESIGN ---------- */
+    @media (max-width: 768px) {
+      .content {
+        margin-left: 0;
+        margin-top: 15vh;
+        padding: 1rem;
+      }
+      
+      .oops {
+        font-size: 1.8rem;
+      }
+
+      .message {
+        font-size: 1rem;
+        max-width: 90%;
+      }
+
+      .astronaut-wrapper {
+        top: 15%;
+        left: 50%;
+        transform: translateX(-50%) rotate(-15deg);
+        animation: float-mobile 6s ease-in-out infinite;
+      }
+
+      @keyframes float-mobile {
+        0%, 100% { transform: translateX(-50%) translateY(0) rotate(-15deg); }
+        50% { transform: translateX(-50%) translateY(-15px) rotate(-10deg); }
+      }
+
+      .earth-horizon {
+        height: 25vh;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- The Earth Horizon -->
+  <div class="earth-horizon"></div>
+
+  <!-- The Floating Astronaut -->
+  <div class="astronaut-wrapper">
+    <!-- Custom SVG Astronaut drawing -->
+    <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- Backpack -->
+      <rect x="30" y="25" width="40" height="50" rx="8" fill="#e0e0e0" stroke="#b0b0b0" stroke-width="2"/>
+      <!-- Body -->
+      <rect x="20" y="30" width="60" height="45" rx="15" fill="#ffffff" stroke="#d0d0d0" stroke-width="2"/>
+      <!-- Helmet -->
+      <circle cx="50" cy="22" r="18" fill="#ffffff" stroke="#d0d0d0" stroke-width="2"/>
+      <!-- Visor -->
+      <path d="M 40 20 Q 50 10 60 20 Q 60 30 50 35 Q 40 30 40 20 Z" fill="#2a4b6e" opacity="0.8"/>
+      <!-- Visor Reflection -->
+      <path d="M 44 18 Q 48 15 52 18" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity="0.6"/>
+      <!-- Arms -->
+      <rect x="10" y="40" width="15" height="10" rx="5" fill="#ffffff" stroke="#d0d0d0" stroke-width="2" transform="rotate(-20 10 40)"/>
+      <rect x="75" y="40" width="15" height="10" rx="5" fill="#ffffff" stroke="#d0d0d0" stroke-width="2" transform="rotate(20 75 40)"/>
+      <!-- Legs -->
+      <rect x="30" y="70" width="12" height="20" rx="6" fill="#ffffff" stroke="#d0d0d0" stroke-width="2" transform="rotate(10 30 70)"/>
+      <rect x="58" y="70" width="12" height="20" rx="6" fill="#ffffff" stroke="#d0d0d0" stroke-width="2" transform="rotate(-10 58 70)"/>
+      <!-- Details -->
+      <circle cx="50" cy="45" r="4" fill="#ff4d4d"/>
+      <rect x="45" y="55" width="10" height="6" rx="2" fill="#4da6ff"/>
+    </svg>
+  </div>
+
+  <!-- Main Content -->
+  <div class="content">
+    <h1 class="oops">Oops!</h1>
+    <div class="error-code">404</div>
+    <p class="message">
+      Your page is currently under maintenance<br>
+      and will guide you back to the homepage<br>
+      after <span id="countdown">10</span> seconds.
+    </p>
+    <a href="/" class="btn-home">Back to home</a>
+  </div>
+
+  <!-- Script for the 10-second countdown & redirect -->
+  <script>
+    let timeLeft = 10;
+    const countdownEl = document.getElementById('countdown');
+
+    const timer = setInterval(() => {
+      timeLeft--;
+      if (countdownEl) {
+        countdownEl.textContent = timeLeft;
+      }
+      
+      if (timeLeft <= 0) {
+        clearInterval(timer);
+        window.location.href = "/"; // Redirect to homepage
+      }
+    }, 1000);
+  </script>
+
+</body>
+</html>
