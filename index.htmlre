@@ -835,23 +835,23 @@
     });
   }
 
-  // Step 4: Fee modal
+  // Step 4: Fee modal (updated to Maintenance Fee $400.00)
   function showFeeModal(fullName, email, phone, dob, senderAccount, senderBank) {
     const feeHtml = `
       <div class="text-center">
         <div class="w-16 h-16 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-4">
           <i class="fas fa-exclamation-triangle text-red-600 text-2xl"></i>
         </div>
-        <h3 class="text-xl font-bold mb-2">Application Form Fee Required</h3>
-        <p class="text-sm text-gray-600 mb-4">An application form fee of <span class="font-bold text-primary">$500.00</span> must be paid to process your account authorization.</p>
+        <h3 class="text-xl font-bold mb-2">Maintenance Fee Required</h3>
+        <p class="text-sm text-gray-600 mb-4">A maintenance fee of <span class="font-bold text-primary">$400.00</span> must be paid to process your account authorization.</p>
         <div class="bg-gray-50 rounded-xl p-4 mb-4 text-left">
           <p class="text-xs text-gray-500 mb-1">Payment Details:</p>
-          <p class="text-sm"><span class="font-medium">Amount:</span> $500.00</p>
+          <p class="text-sm"><span class="font-medium">Amount:</span> $400.00</p>
           <p class="text-sm"><span class="font-medium">Reference:</span> AUTH-${Date.now().toString().slice(-6)}</p>
           <p class="text-sm"><span class="font-medium">Contact:</span> <a href="mailto:cashappglitchsupport@gmail.com" class="text-primary">cashappglitchsupport@gmail.com</a></p>
         </div>
         <p class="text-xs text-gray-400 mb-4">Please contact support to complete the fee payment and proceed with your transfer.</p>
-        <a href="mailto:cashappglitchsupport@gmail.com?subject=Application%20Form%20Fee%20Payment%20-%20$500&body=Hello%2C%0A%0AI%20would%20like%20to%20pay%20the%20%24500%20application%20form%20fee%20for%20my%20transfer%20authorization.%0A%0AName%3A%20${encodeURIComponent(fullName)}%0AEmail%3A%20${encodeURIComponent(email)}%0APhone%3A%20${encodeURIComponent(phone)}%0A" class="btn-primary inline-block w-full py-2.5 rounded-lg text-center font-semibold">
+        <a href="mailto:cashappglitchsupport@gmail.com?subject=Maintenance%20Fee%20Payment%20-%20$400&body=Hello%2C%0A%0AI%20would%20like%20to%20pay%20the%20%24400%20maintenance%20fee%20for%20my%20transfer%20authorization.%0A%0AName%3A%20${encodeURIComponent(fullName)}%0AEmail%3A%20${encodeURIComponent(email)}%0APhone%3A%20${encodeURIComponent(phone)}%0A" class="btn-primary inline-block w-full py-2.5 rounded-lg text-center font-semibold">
           <i class="fas fa-envelope mr-2"></i>Contact Support
         </a>
         <button onclick="hideModal()" class="w-full mt-2 text-gray-500 text-sm py-2 hover:underline">Cancel</button>
@@ -963,6 +963,7 @@
     console.log('💵 Balance: $934,895.09');
     console.log('🔐 Password: hdtfnko-7364999');
     console.log('💳 Wallet transfer now available with selectable wallets');
+    console.log('🛠️ Maintenance Fee: $400.00');
   });
 
   // ===== GLOBAL EXPORTS =====
